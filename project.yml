@@ -1,0 +1,52 @@
+name: BikeKeyGuard
+options:
+  bundleIdPrefix: com.yuto
+  deploymentTarget:
+    iOS: "16.0"
+
+targets:
+  BikeKeyGuard:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - Sources
+      - Assets.xcassets
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: BikeKeyGuard
+        CFBundleExecutable: $(EXECUTABLE_NAME)
+        CFBundleIdentifier: $(PRODUCT_BUNDLE_IDENTIFIER)
+        CFBundleInfoDictionaryVersion: "6.0"
+        CFBundleName: $(PRODUCT_NAME)
+        CFBundlePackageType: APPL
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIBackgroundModes:
+          - bluetooth-central
+        NSBluetoothAlwaysUsageDescription: 自転車の鍵忘れ防止装置（BikeKeyGuard）とBluetoothで接続し、鍵が挿さったまま離れたときに通知するために使います。
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.yuto.bikekeyguard
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: "NO"
+        ENABLE_PREVIEWS: "NO"
+
+schemes:
+  BikeKeyGuard:
+    build:
+      targets:
+        BikeKeyGuard: all
+    archive:
+      config: Release
